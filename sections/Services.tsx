@@ -4,7 +4,9 @@ import PhoneStation from "@/components/phone/PhoneStation";
 import SplitReveal from "@/components/SplitReveal";
 import { services } from "@/lib/content";
 
-const tones = ["bg-panel", "bg-fg text-bg", "bg-panel", "bg-accent text-on-accent"];
+const tones = ["bg-panel", "bg-fg text-bg", "bg-panel", "bg-accent text-on-accent", "bg-fg text-bg"];
+// Two staggered rows of 7 + 5 columns, then the fifth card across the full width.
+const spans = ["md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7", "md:col-span-12"];
 
 export default function Services() {
   return (
@@ -25,9 +27,7 @@ export default function Services() {
         {services.map((s, i) => (
           <article
             key={s.id}
-            className={`flex flex-col justify-between gap-12 rounded-[28px] p-7 md:p-10 ${tones[i]} ${
-              i === 0 || i === 3 ? "md:col-span-7" : "md:col-span-5"
-            }`}
+            className={`flex flex-col justify-between gap-12 rounded-[28px] p-7 md:p-10 ${tones[i % tones.length]} ${spans[i] ?? "md:col-span-6"}`}
           >
             <div>
               <h3 className="font-display text-[clamp(1.8rem,2.8vw,2.6rem)] leading-[1.02]">{s.name}</h3>

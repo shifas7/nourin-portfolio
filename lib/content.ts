@@ -243,7 +243,13 @@ export type Service = {
   /** Matches an option in briefOptions.services, preselected from the page CTA. */
   briefOption: string;
   faqs: { q: string; a: string }[];
+  /** Optional breakdown shown on the service page as numbered cards. `href` links to a deeper service page. */
+  areas?: { label: string; title: string; body: string; icon: AreaIcon; href?: string }[];
+  /** Optional tools row on the service page. */
+  tools?: string[];
 };
+
+export type AreaIcon = "research" | "content" | "onpage" | "local" | "ai" | "links" | "technical" | "reporting";
 
 export const services: Service[] = [
   {
@@ -331,7 +337,68 @@ export const services: Service[] = [
         q: "Can you write content for audiences outside Kerala?",
         a: "Yes. I have planned and written locally focused content for a UAE audience.",
       },
+      {
+        q: "Can you guarantee a first-page ranking?",
+        a: "No, and be careful with anyone who does. Nobody controls Google's rankings. What I can promise is the work: research, fixes, content and an honest report every month on what moved.",
+      },
+      {
+        q: "Do you build backlinks?",
+        a: "Yes, but only links worth having: real mentions from relevant sites, directories and partners. No bought links or link schemes that could get your site penalised.",
+      },
     ],
+    areas: [
+      {
+        label: "Strategy",
+        icon: "research",
+        title: "Keyword and competitor research",
+        body: "I find the words your buyers actually type, sort them by what they want at that moment, and look at who already ranks so we know what it takes to compete.",
+      },
+      {
+        label: "Content",
+        icon: "content",
+        title: "SEO content strategy",
+        body: "Topic clusters, service pages and FAQ-led articles planned around the questions customers ask before they get in touch. Written for readers first.",
+      },
+      {
+        label: "On-page",
+        icon: "onpage",
+        title: "On-page SEO",
+        body: "Titles, meta descriptions, headings, internal links and images cleaned up, so every page targets one clear topic and none of them compete.",
+      },
+      {
+        label: "Local",
+        icon: "local",
+        title: "Local SEO and Business Profile",
+        body: "A complete, accurate Google Business Profile, matching details across listings and local pages, so nearby customers find you on the map.",
+        href: "/services/google-business-profile-kerala",
+      },
+      {
+        label: "AI search",
+        icon: "ai",
+        title: "AEO and GEO for AI search",
+        body: "Clear facts about your business, answers placed up front and structured data, so AI Overviews, ChatGPT and Perplexity can understand and quote you.",
+        href: "/services/aeo-geo-ai-search-kochi",
+      },
+      {
+        label: "Authority",
+        icon: "links",
+        title: "Off-page SEO and link building",
+        body: "Mentions and links earned from relevant, real websites and directories. No bought links or shortcuts that put your site at risk.",
+      },
+      {
+        label: "Technical",
+        icon: "technical",
+        title: "Technical SEO health",
+        body: "Crawl audits for indexing, broken links, redirects, duplicate pages, sitemaps and speed, turned into a fix list ordered by impact.",
+      },
+      {
+        label: "Reporting",
+        icon: "reporting",
+        title: "SEO reporting",
+        body: "Search Console data turned into a plain monthly report: what moved, what it means for enquiries, and what we do next.",
+      },
+    ],
+    tools: ["Semrush", "Screaming Frog", "Google Search Console", "Google Tag Manager"],
   },
   {
     id: "local",
@@ -362,6 +429,35 @@ export const services: Service[] = [
       },
     ],
   },
+  {
+    id: "aeo",
+    slug: "aeo-geo-ai-search-kochi",
+    name: "AEO and GEO for AI search",
+    goodFor: "Businesses that want AI answers to understand and cite them.",
+    includes: ["Entity clarity", "Answer-first content", "Structured data", "AI Overviews and AI Mode", "ChatGPT and Perplexity"],
+    caseId: "seo",
+    seoTitle: "AEO and GEO in Kochi: Get Cited in AI Search",
+    seoDescription:
+      "Answer engine and generative engine optimisation from Kochi digital marketer Nourin Nassar: entity clarity, answer-first content and structured data for AI search.",
+    h1: "Be the answer AI search gives",
+    intro:
+      "When people ask Google AI Overviews, AI Mode, ChatGPT or Perplexity about your category, your business should be one they can name. I make the facts about you clear, put answers first and add structured data, following Google's own advice for AI search.",
+    briefOption: "AEO and GEO",
+    faqs: [
+      {
+        q: "What are AEO and GEO?",
+        a: "Answer engine optimisation and generative engine optimisation. Both make your business easy for AI search tools to understand, quote and cite when people ask questions in your category.",
+      },
+      {
+        q: "Is this different from SEO?",
+        a: "It builds on it. Google's guidance is that good SEO practice also applies to AI Overviews and AI Mode. AEO and GEO add a closer focus on clear facts about your business, content that answers questions up front, and structured data.",
+      },
+      {
+        q: "Can you guarantee AI tools will mention my business?",
+        a: "No one can, because each tool chooses its own sources. What I can do is make your information clear, consistent and easy to cite, then check how AI answers describe you over time.",
+      },
+    ],
+  },
 ];
 
 export const process = [
@@ -386,5 +482,5 @@ export const credentials = [
 ];
 
 export const briefOptions = {
-  services: ["Free 15-min audit", "Meta Ads", "Social and reels", "SEO", "Local search", "Not sure yet"],
+  services: ["Free 15-min audit", "Meta Ads", "Social and reels", "SEO", "AEO and GEO", "Local search", "Not sure yet"],
 };

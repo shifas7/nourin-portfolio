@@ -45,7 +45,7 @@ const jsonLd = {
   areaServed: ["Kochi", "Kerala", "India"],
   address: { "@type": "PostalAddress", addressLocality: "Ernakulam", addressRegion: "Kerala", addressCountry: "IN" },
   founder: { "@type": "Person", name: profile.name, jobTitle: "Digital Marketer", sameAs: [profile.linkedin] },
-  knowsAbout: ["Meta Ads", "Lead generation", "Social media marketing", "Reels", "SEO", "Google Business Profile"],
+  knowsAbout: ["Meta Ads", "Lead generation", "Social media marketing", "Reels", "SEO", "Answer engine optimisation", "Generative engine optimisation", "Google Business Profile"],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

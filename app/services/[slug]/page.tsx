@@ -1,14 +1,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChartLineUp,
+  Code,
+  FileText,
+  LinkSimple,
+  MagnifyingGlass,
+  MapPin,
+  PencilSimpleLine,
+  Sparkle,
+} from "@phosphor-icons/react/dist/ssr";
 import Nav from "@/components/Nav";
 import Footer from "@/sections/Footer";
 import CssPhone from "@/components/phone/CssPhone";
-import { services, cases, profile, briefOptions } from "@/lib/content";
+import { services, cases, profile, briefOptions, type AreaIcon } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
 type Params = { slug: string };
+
+const areaIcons: Record<AreaIcon, typeof Sparkle> = {
+  research: MagnifyingGlass,
+  content: PencilSimpleLine,
+  onpage: FileText,
+  local: MapPin,
+  ai: Sparkle,
+  links: LinkSimple,
+  technical: Code,
+  reporting: ChartLineUp,
+};
 
 export function generateStaticParams(): Params[] {
   return services.map((s) => ({ slug: s.slug }));
@@ -54,6 +76,16 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       url,
       areaServed: ["Kochi", "Kerala", "India"],
       provider: { "@type": "Person", name: profile.name, jobTitle: "Digital Marketer", url: SITE_URL },
+      ...(s.areas && {
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: `${s.name} services`,
+          itemListElement: s.areas.map((a) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: a.title, description: a.body },
+          })),
+        },
+      }),
     },
     {
       "@context": "https://schema.org",
@@ -136,6 +168,63 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           </div>
         </section>
 
+        {s.areas && (
+          <section aria-labelledby="svc-areas" className="border-t border-line py-16">
+            <h2 id="svc-areas" className="font-display text-3xl leading-tight text-fg">
+              Everything it covers
+            </h2>
+            <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {s.areas.map((a, i) => {
+                const Icon = areaIcons[a.icon];
+                const body = (
+                  <>
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="pt-1 text-[13px] font-medium uppercase tracking-[0.08em] text-muted">
+                        {String(i + 1).padStart(2, "0")} / {a.label}
+                      </span>
+                      <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-accent/12 text-accent-ink">
+                        <Icon size={22} />
+                      </span>
+                    </div>
+                    <h3 className="font-display mt-6 text-[1.45rem] leading-tight text-fg">{a.title}</h3>
+                    <p className="mt-3 text-[15.5px] leading-relaxed text-muted">{a.body}</p>
+                    {a.href && (
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-[15px] text-fg">
+                        More on this <ArrowRight size={15} />
+                      </span>
+                    )}
+                  </>
+                );
+                const card = "flex h-full flex-col rounded-[28px] bg-panel p-7";
+                return (
+                  <li key={a.title}>
+                    {a.href ? (
+                      <Link
+                        href={a.href}
+                        className={`${card} transition-transform duration-300 ease-out-expo hover:-translate-y-1`}
+                      >
+                        {body}
+                      </Link>
+                    ) : (
+                      <div className={card}>{body}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+            {s.tools && (
+              <p className="mt-8 flex flex-wrap items-center gap-2 text-[15px] text-muted">
+                <span className="mr-2">Tools I use:</span>
+                {s.tools.map((t) => (
+                  <span key={t} className="rounded-full border border-line px-4 py-2 text-fg">
+                    {t}
+                  </span>
+                ))}
+              </p>
+            )}
+          </section>
+        )}
+
         <section aria-labelledby="svc-case" className="grid gap-10 border-t border-line py-16 md:grid-cols-12 md:gap-6">
           <h2 id="svc-case" className="font-display text-3xl leading-tight text-fg md:col-span-4">
             Proof
@@ -180,7 +269,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           <h2 id="svc-more" className="font-display text-3xl leading-tight text-fg">
             Other ways I can help
           </h2>
-          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {others.map((o) => (
               <li key={o.slug}>
                 <Link
