@@ -51,7 +51,7 @@ function Island() {
 }
 
 const STORIES = [
-  { src: "/images/story-playful.webp", caption: "The first 3 seconds decide everything. Here is how I plan them." },
+  { src: "/images/story-laptop.webp", caption: "The first 3 seconds decide everything. Here is how I plan them." },
   { src: "/images/story-smile.webp", caption: "Meta Ads, reels and SEO for Kerala brands that want enquiries." },
   { src: "/images/story-desk.webp", caption: "Every campaign starts with one question: what makes you stop scrolling?" },
 ];
